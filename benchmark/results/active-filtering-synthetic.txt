@@ -1,0 +1,117 @@
+# Synthetic active-filtering benchmarks, 2026-11-27 (America/Indiana/Indianapolis).
+# Data: benchmark/synthetic.ts (dev-corpus templates + generated filler, reserved example domains). Box shared with other jobs; see loadavg.
+## npm run bench:throughput -- --mb 64 --batch-mb 256 --requests 2000
+{
+  "node": "v24.22.1",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cores": 8,
+  "loadavgStart": [
+    10.19,
+    9.75,
+    8.41
+  ],
+  "stream10": {
+    "mib": 64,
+    "density": 0.1,
+    "seconds": 5.43,
+    "mibPerSec": 11.78,
+    "redactions": 78561,
+    "outMiB": 62.2
+  },
+  "stream100": {
+    "mib": 64,
+    "density": 1,
+    "seconds": 14.83,
+    "mibPerSec": 4.32,
+    "redactions": 935739,
+    "outMiB": 44.7
+  },
+  "stream0": {
+    "mib": 64,
+    "density": 0,
+    "seconds": 3.69,
+    "mibPerSec": 17.37,
+    "redactions": 4032,
+    "outMiB": 64
+  },
+  "batchText1": {
+    "mib": 256,
+    "jsonl": false,
+    "workers": 1,
+    "seconds": 21.38,
+    "mibPerSec": 11.97,
+    "redactions": 314379
+  },
+  "batchText": {
+    "mib": 256,
+    "jsonl": false,
+    "workers": 4,
+    "seconds": 8.51,
+    "mibPerSec": 30.07,
+    "redactions": 314379
+  },
+  "batchJsonl": {
+    "mib": 256,
+    "jsonl": true,
+    "workers": 4,
+    "seconds": 7.17,
+    "mibPerSec": 35.68,
+    "redactions": 147384
+  },
+  "proxy2k": {
+    "payloadBytes": 2258,
+    "requests": 2000,
+    "redactionsPerRequest": 3,
+    "directMs": {
+      "p50": 0.046,
+      "p99": 0.175
+    },
+    "proxiedMs": {
+      "p50": 0.36,
+      "p99": 0.644
+    },
+    "addedMs": {
+      "p50": 0.314,
+      "p99": 0.469
+    },
+    "scrubOnlyMs": {
+      "p50": 0.201,
+      "p99": 0.325
+    }
+  },
+  "proxy64k": {
+    "payloadBytes": 66611,
+    "requests": 2000,
+    "redactionsPerRequest": 55,
+    "directMs": {
+      "p50": 0.299,
+      "p99": 3.087
+    },
+    "proxiedMs": {
+      "p50": 5.544,
+      "p99": 7.909
+    },
+    "addedMs": {
+      "p50": 5.245,
+      "p99": 4.822
+    },
+    "scrubOnlyMs": {
+      "p50": 4.722,
+      "p99": 6.29
+    }
+  },
+  "loadavgEnd": [
+    8.43,
+    9.43,
+    8.42
+  ]
+}
+## benchmark/memory.ts, 1100 MiB streamed (density 0.1)
+# w0
+{"mib":1100,"workers":0,"density":0.1,"seconds":87.15,"mibPerSec":12.62,"maxRssMiB":341.4,"redactions":1350766}
+# w4
+{"mib":1100,"workers":4,"density":0.1,"seconds":23.4,"mibPerSec":47,"maxRssMiB":1143.4,"redactions":1350766}
+# w4cap
+{"mib":1100,"workers":4,"density":0.1,"seconds":28.23,"mibPerSec":38.96,"maxRssMiB":824.3,"redactions":1350766}
+# w0 with --max-old-space-size=48: {"mib":1100,"workers":0,"seconds":137.18,"mibPerSec":8.02,"maxRssMiB":267.5} (load avg ~15)
+# w4cap = PII_WORKER_HEAP_MB=64 node --max-old-space-size=96

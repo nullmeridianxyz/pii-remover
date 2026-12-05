@@ -1,0 +1,37 @@
+NullMeridian PII Remover benchmark v0.1 (synthetic corpora; see README for what these numbers do and do not mean)
+
+== dev: 400 records, 25073 chars, 360 labeled values
+type          gold  strict P  strict R  overlap P overlap R
+PERSON         104  100.0%    100.0%    100.0%    100.0%
+EMAIL           24  100.0%    100.0%    100.0%    100.0%
+PHONE           24  100.0%    100.0%    100.0%    100.0%
+ADDRESS         24  100.0%    100.0%    100.0%    100.0%
+SSN             16  100.0%    100.0%    100.0%    100.0%
+CREDIT_CARD     16  100.0%    100.0%    100.0%    100.0%
+IBAN            16  100.0%    100.0%    100.0%    100.0%
+IP_ADDRESS      16  100.0%    100.0%    100.0%    100.0%
+API_KEY         80  100.0%    100.0%    100.0%    100.0%
+PRIVATE_KEY     16  100.0%    100.0%    100.0%    100.0%
+PASSWORD        24  100.0%    100.0%    100.0%    100.0%
+ALL            360  100.0%    100.0%    100.0%    100.0%
+values fully replaced (any type): 360/360 = 100.0%
+detection speed: 2.710 ms per KB
+
+== holdout: 92 records, 7009 chars, 92 labeled values
+type          gold  strict P  strict R  overlap P overlap R
+PERSON          31  100.0%    100.0%    100.0%    100.0%
+EMAIL            9  100.0%    100.0%    100.0%    100.0%
+PHONE            9  100.0%    100.0%    100.0%    100.0%
+ADDRESS          9  100.0%    100.0%    100.0%    100.0%
+SSN              3  100.0%    100.0%    100.0%    100.0%
+CREDIT_CARD      5  100.0%    100.0%    100.0%    100.0%
+IBAN             4  100.0%    100.0%    100.0%    100.0%
+IP_ADDRESS       4  100.0%    100.0%    100.0%    100.0%
+API_KEY         13  100.0%    100.0%    100.0%    100.0%
+PRIVATE_KEY      2  100.0%    100.0%    100.0%    100.0%
+PASSWORD         3  100.0%    100.0%    100.0%    100.0%
+HEALTH_ID        0    0.0%    100.0%      0.0%    100.0%
+DOB              0    0.0%    100.0%      0.0%    100.0%
+ALL             92   97.9%    100.0%     97.9%    100.0%
+values fully replaced (any type): 92/92 = 100.0%
+detection speed: 0.706 ms per KB
