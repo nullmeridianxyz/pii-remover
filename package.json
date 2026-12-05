@@ -1,0 +1,55 @@
+{
+  "name": "@nullmeridian/pii-remover",
+  "version": "0.3.0",
+  "private": true,
+  "license": "MIT",
+  "nullmeridian": {
+    "line": "agent-products",
+    "product": "pii-remover"
+  },
+  "description": "Local-first PII and secret remover for AI agent traffic and large data. Scrubs every input (streams, files, JSONL, HTTP requests) before it reaches an agent or model, with typed placeholders and a counts-and-hashes audit log.",
+  "keywords": [
+    "pii",
+    "redaction",
+    "llm",
+    "agents",
+    "openai",
+    "proxy",
+    "privacy",
+    "secrets",
+    "nullmeridian",
+    "streaming",
+    "middleware",
+    "batch"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pii-remover": "./lib/cli.js",
+    "nullmeridian-pii": "./lib/cli.js"
+  },
+  "files": [
+    "lib/",
+    "src/",
+    "config/pii.json",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "benchmark": "node --experimental-strip-types benchmark/run.ts",
+    "start": "node --experimental-strip-types src/cli.ts serve --config config/pii.json",
+    "build": "node --experimental-strip-types --no-warnings tools/build.ts",
+    "pack:local": "mkdir -p dist-pkg && npm pack --pack-destination dist-pkg",
+    "prepack": "npm run build",
+    "bench:throughput": "node --experimental-strip-types benchmark/throughput.ts"
+  }
+}

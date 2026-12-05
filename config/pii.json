@@ -1,0 +1,40 @@
+{
+  "policy": {
+    "PERSON": "tokenize",
+    "EMAIL": "tokenize",
+    "PHONE": "tokenize",
+    "ADDRESS": "tokenize",
+    "SSN": "tokenize",
+    "CREDIT_CARD": "tokenize",
+    "IBAN": "tokenize",
+    "IP_ADDRESS": "tokenize",
+    "API_KEY": "redact",
+    "PRIVATE_KEY": "block",
+    "PASSWORD": "redact",
+    "MRN": "tokenize",
+    "NPI": "tokenize",
+    "HEALTH_ID": "tokenize",
+    "DOB": "tokenize"
+  },
+  "defaultAction": "tokenize",
+  "allowList": [],
+  "denyList": [],
+  "disabled": [],
+  "vault": {
+    "ttlMs": 3600000,
+    "maxVaults": 10000,
+    "maxEntriesPerVault": 10000
+  },
+  "audit": {
+    "keep": 1000
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 4318
+  },
+  "upstream": {
+    "baseUrl": "https://api.openai.com",
+    "apiKeyEnv": "OPENAI_API_KEY"
+  },
+  "deobfuscate": true
+}
