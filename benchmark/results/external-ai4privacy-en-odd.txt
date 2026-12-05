@@ -1,0 +1,12 @@
+ai4privacy open-pii-masking-500k validation, language=en, half=odd: 14975 records, 1610285 chars, 0.236 ms/KB
+type                       gold   strict P strict R  overlap P overlap R
+PERSON                     12998    82.6%    48.4%     90.0%     54.5%
+EMAIL                       1772    95.7%    95.0%    100.0%     99.3%
+PHONE                       2267    90.8%    91.0%     97.2%     97.9%
+ADDRESS                     2147    58.1%    30.2%     97.2%     50.8%
+SSN                          315   100.0%    20.0%    100.0%     20.0%
+CREDIT_CARD                  280    91.7%    11.8%     91.7%     11.8%
+CREDIT_CARD(luhn-valid)       33        -   100.0%         -    100.0%
+SSN(US ddd-dd-dddd)           72        -    87.5%         -     87.5%
+
+Labels in this data that v1 does not detect (not scored): TIME 2459, DATE 2170, CITY 1989, TITLE 1682, IDCARDNUM 1200, AGE 832, PASSPORTNUM 550, ZIPCODE 414, SEX 411, TAXNUM 346, GENDER 344, DRIVERLICENSENUM 318

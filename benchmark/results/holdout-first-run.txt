@@ -1,0 +1,19 @@
+NullMeridian PII Remover benchmark v0.1 (synthetic corpora; see README for what these numbers do and do not mean)
+
+== holdout: 92 records, 7009 chars, 92 labeled values
+type          gold  strict P  strict R  overlap P overlap R
+PERSON          31  100.0%     96.8%    100.0%     96.8%
+EMAIL            9  100.0%    100.0%    100.0%    100.0%
+PHONE            9  100.0%    100.0%    100.0%    100.0%
+ADDRESS          9  100.0%    100.0%    100.0%    100.0%
+SSN              3  100.0%    100.0%    100.0%    100.0%
+CREDIT_CARD      5  100.0%    100.0%    100.0%    100.0%
+IBAN             4  100.0%    100.0%    100.0%    100.0%
+IP_ADDRESS       4  100.0%    100.0%    100.0%    100.0%
+API_KEY         13  100.0%    100.0%    100.0%    100.0%
+PRIVATE_KEY      2  100.0%    100.0%    100.0%    100.0%
+PASSWORD         3  100.0%    100.0%    100.0%    100.0%
+ALL             92  100.0%     98.9%    100.0%     98.9%
+values fully replaced (any type): 91/92 = 98.9%
+detection speed: 4.409 ms per KB
+  MISS PERSON: "Lucas Moreau"
